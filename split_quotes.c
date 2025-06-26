@@ -13,9 +13,11 @@ int is_space(char c)
 
 int word_len(char *str)
 {
-	int i = 0;
-	char quote = 0;
+	int i;;
+	char quote;
 
+	i = 0;
+	quote = 0;
 	while (str[i] && is_space(str[i]))
 		i++;
 	if (is_quote(str[i]))
@@ -35,28 +37,31 @@ int word_len(char *str)
 		}
 	}
 	else
-	{
 		while (str[i] && !is_space(str[i]))
 			i++;
-	}
-	return i;
+	return (i);
 }
 
 char *create_string(char *str)
 {
-	int i = 0, j = 0, len;
-	char quote = 0;
+	int		i;
+	int		j;
+	int		len;
+	char quote;
 	char *new;
 
+	i = 0;
+	j = 0;
 	len = word_len(str);
+	quote = 0;
 	while (is_space(str[i]))
 		i++;
 	if (is_quote(str[i]))
 	{
 		quote = str[i++];
-		new = malloc(len); // exclude opening and closing quote
+		new = malloc(len);
 		if (!new)
-			return NULL;
+			return (new);
 		while (i < len - 1 && str[i])
 		{
 			if (str[i] == '\\' && str[i + 1] == quote)
@@ -80,9 +85,13 @@ char *create_string(char *str)
 
 int word_count(char *str)
 {
-	int i = 0, count = 0;
+	int		i;
+	int		count;
 	char quote;
 
+	i = 0;
+	count = 0;
+	quote = 0;
 	while (str[i])
 	{
 		while (is_space(str[i]))
@@ -117,12 +126,15 @@ int word_count(char *str)
 
 char **ft_split_quotes(char *str)
 {
-	char **strings;
-	int i = 0, j = 0;
+	char	**strings;
+	int		i;
+	int		j;
 
+	i = 0;
+	j = 0;
 	strings = malloc(sizeof(char *) * (word_count(str) + 1));
 	if (!strings)
-		return NULL;
+		return (strings);
 	while (str[j])
 	{
 		while (is_space(str[j]))
@@ -133,28 +145,6 @@ char **ft_split_quotes(char *str)
 			j += word_len(&str[j]);
 		}
 	}
-	strings[i] = NULL;
+	strings[i] = 0;
 	return strings;
 }
-/*
-int main(int argc, char **argv)
-{
-	if (argc != 2)
-	{
-		printf("Usage: %s 'your input'\n", argv[0]);
-		return 1;
-	}
-
-	char **strings = ft_split_quotes(argv[1]);
-	if (!strings)
-		return 1;
-
-	for (int i = 0; strings[i]; i++)
-	{
-		printf("[%s]\n", strings[i]);
-		free(strings[i]);
-	}
-	free(strings);
-	return 0;
-}
-*/
